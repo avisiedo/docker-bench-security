@@ -1,0 +1,11 @@
+#SPDX-License-Identifier: MIT-0
+---
+# defaults file for roles/docker-daemon-conf
+docker_authz_plugins: []
+docker_no_new_privileges: true
+docker_icc: false
+docker_live_restore: true
+docker_userland_proxy: false
+docker_log_level: "info"
+docker_userns_remap: "default"
+
