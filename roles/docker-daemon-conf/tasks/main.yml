@@ -1,0 +1,39 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for roles/docker-daemon-conf
+- name: Crear usuario del sistema dockremap para user namespaces
+  ansible.builtin.user:
+    name: dockremap
+    system: true
+    shell: /usr/sbin/nologin
+    create_home: false
+  when: docker_userns_remap == "default"
+
+- name: Asegurar rango en /etc/subuid para dockremap
+  ansible.builtin.lineinfile:
+    path: /etc/subuid
+    regexp: '^dockremap:'
+    line: 'dockremap:200000:65536'
+    create: true
+    mode: '0644'
+  when: docker_userns_remap == "default"
+
+- name: Asegurar rango en /etc/subgid para dockremap
+  ansible.builtin.lineinfile:
+    path: /etc/subgid
+    regexp: '^dockremap:'
+    line: 'dockremap:200000:65536'
+    create: true
+    mode: '0644'
+  when: docker_userns_remap == "default"
+
+- name: Copia configuracion del demonio docker
+  ansible.builtin.template:
+    src: daemon.json.j2
+    dest: /etc/docker/daemon.json
+    owner: root
+    group: root
+    mode: '0644'
+    validate: 'python3 -m json.tool %s'
+  notify: Reiniciar Docker
+

@@ -1,0 +1,7 @@
+#SPDX-License-Identifier: MIT-0
+---
+# handlers file for roles/docker-daemon-conf
+- name: Reiniciar Docker
+  ansible.builtin.systemd:
+    name: docker
+    state: restarted
