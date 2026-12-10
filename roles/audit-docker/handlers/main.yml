@@ -2,6 +2,9 @@
 ---
 # handlers file for roles/audit-docker
 - name: Recargar reglas de auditd
-  ansible.builtin.command:
-    cmd: augenrules --load
+  ansible.builtin.shell: |
+    set -e
+    augenrules --load
+    systemctl daemon-reload
+    systemctl restart auditd
   changed_when: true
