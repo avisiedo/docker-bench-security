@@ -1,0 +1,11 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for roles/audit-docker
+- name: Audita docker
+  ansible.builtin.copy:
+    src: docker.rules
+    dest: /etc/audit/rules.d/docker.rules
+    owner: root
+    group: root
+    mode: '0640'
+  notify: Recargar reglas de auditd
