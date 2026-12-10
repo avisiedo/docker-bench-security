@@ -1,0 +1,19 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for roles/docker-content-trust
+- name: Habilitar DOCKER_CONTENT_TRUST en /etc/profile.d para sesiones interactivas
+  ansible.builtin.copy:
+    dest: /etc/profile.d/docker_content_trust.sh
+    content: |
+      export DOCKER_CONTENT_TRUST={{ docker_content_trust }}
+    owner: root
+    group: root
+    mode: '0644'
+
+- name: Habilitar DOCKER_CONTENT_TRUST en /etc/environment para sesiones no interactivas
+  ansible.builtin.lineinfile:
+    path: /etc/environment
+    regexp: '^DOCKER_CONTENT_TRUST='
+    line: 'DOCKER_CONTENT_TRUST={{ docker_content_trust }}'
+    create: true
+    mode: '0644'
