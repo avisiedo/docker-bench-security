@@ -5,6 +5,7 @@ services:
     tmpfs:
       - /tmp
       - /var/runmysqld:uid=999,gid=999
+      - /var/run/mysqld
     restart: unless-stopped
     environment:
       MYSQL_ROOT_PASSWORD: cambia_esta_clave_root
