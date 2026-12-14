@@ -28,6 +28,8 @@ services:
       timeout: 5s
       retries: 5
       start_period: 30s
+    security_opt:
+      - no-new-privileges
 
   wordpress:
     image: wordpress:latest
@@ -62,6 +64,8 @@ services:
       timeout: 5s
       retries: 3
       start_period: 30s
+    security_opt:
+      - no-new-privileges
 
 volumes:
   db_data:
